@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поэзия Жинағы - macOS UI (Аяқталған)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter font, a modern and clean choice for UIs -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Custom colors for macOS feel */
+            --mac-bg-light: #f9f9f9;
+            --mac-border-light: rgba(0, 0, 0, 0.05);
+            --mac-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.08);
+            --mac-glass-bg: rgba(255, 255, 255, 0.75);
+            --mac-accent-blue: #007aff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e4e6eb 0%, #fefefe 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px; /* Padding for mobile view */
+        }
+
+        /* The main application window/card */
+        .mac-window {
+            background: var(--mac-glass-bg);
+            backdrop-filter: blur(30px) saturate(180%);
+            -webkit-backdrop-filter: blur(30px) saturate(180%);
+            border: 1px solid var(--mac-border-light);
+            box-shadow: var(--mac-shadow);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* Clean, high-contrast list item or card */
+        .mac-list-item {
+            background: rgba(255, 255, 255, 0.5);
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .mac-list-item:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-1px);
+        }
+
+        /* macOS-style button (minimalist) */
+        .mac-btn {
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+
+        .mac-btn:hover {
+            background-color: rgba(0, 0, 0, 0.04);
+        }
+
+        /* Active Navigation Item (Blue highlight) */
+        .mac-nav-active {
+            background: #e6f0ff !important; /* Very light blue */
+            color: var(--mac-accent-blue) !important;
+            font-weight: 600 !important;
+        }
+
+        /* Scrollbar styling for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+        }
+        
+        /* Mobile adjustments */
+        @media (max-width: 767px) {
+            .mac-window {
+                height: 95vh;
+            }
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--mac-border-light);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Application Container (macOS Window Style) -->
+    <div id="app" class="mac-window w-full max-w-7xl h-[95vh] rounded-[24px] flex flex-col overflow-hidden">
+
+        <!-- Application Header (for small screens) and main flex content -->
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar w-full md:w-64 p-4 md:p-6 flex-shrink-0 bg-white bg-opacity-70 backdrop-blur-md">
+                <!-- App Title for small screens -->
+                <h1 class="md:hidden text-2xl font-semibold text-gray-800 mb-4">Поэзия Жинағы</h1>
+                <ul class="space-y-2 md:space-y-4">
+                    <!-- Navigation Item: Home -->
+                    <li>
+                        <button onclick="setView('home')" id="nav-home" class="mac-btn flex items-center w-full p-3 rounded-xl text-gray-700 hover:text-gray-900 mac-nav-active">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 mr-3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955a1.868 1.868 0 0 1 2.498 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125h9.75a1.125 1.125 0 0 0 1.125-1.125V9.75m-7.5 0h8.25c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125h-8.25a1.125 1.125 0 0 0-1.125 1.125v2.812c0 .621.504 1.125 1.125 1.125Z" />
+                            </svg>
+                            Басты бет
+                        </button>
+                    </li>
+                    <!-- Navigation Item: Collections -->
+                    <li>
+                        <button onclick="setView('collections')" id="nav-collections" class="mac-btn flex items-center w-full p-3 rounded-xl text-gray-700 hover:text-gray-900">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 mr-3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5a1.5 1.5 0 0 0 0-3m-4.5 3h7.5m-7.5 3H12m0-3h1.5m-4.5 3h7.5m0-7.5h7.5" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c4.545 0 8.25-3.69 8.25-8.25S16.545 4.5 12 4.5 3.75 8.19 3.75 12 7.455 21 12 21Z" />
+                            </svg>
+                            Жинақтар
+                        </button>
+                    </li>
+                    <!-- Navigation Item: About -->
+                    <li>
+                        <button onclick="setView('about')" id="nav-about" class="mac-btn flex items-center w-full p-3 rounded-xl text-gray-700 hover:text-gray-900">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 mr-3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25l-2.25 2.25m0 0l-2.25-2.25m2.25 2.25L9 15.75m3.75-9.75h.008v.008h-.008V6ZM12 11.25h.008v.008H12v-.008Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z" />
+                            </svg>
+                            Автор туралы
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Main Content Display Area (Scrollable) -->
+            <main id="content-display" class="flex-1 p-6 md:p-10 overflow-y-auto bg-white bg-opacity-70">
+                <!-- Content will be injected here -->
+            </main>
+        </div>
+        
+        <!-- Footer Area -->
+        <footer class="flex-shrink-0 bg-white bg-opacity-70 p-4 md:px-10 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500 rounded-b-[24px] backdrop-blur-md">
+            <!-- Copyright Text -->
+            <div class="text-center sm:text-left mb-2 sm:mb-0">
+                &copy; 2025 жыл / Барлық құқыық сақталған / Сейтқали Әліби
+            </div>
+            
+            <!-- Instagram Icon Link -->
+            <a href="https://www.instagram.com/alibiseitkaliev/" target="_blank" class="mac-btn p-2 rounded-full hover:bg-gray-100 transition">
+                <!-- Instagram SVG Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-pink-600">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+        </footer>
+    </div>
+
+    <!-- Modal for Full Poem View (macOS style alert/modal) -->
+    <div id="poem-modal" class="hidden fixed inset-0 z-50 bg-black bg-opacity-10 backdrop-blur-md flex items-center justify-center p-4" onclick="hideModal()">
+        <div class="mac-window max-w-lg w-full max-h-[90vh] overflow-hidden rounded-[20px] transform scale-95 opacity-0 transition-all duration-300" id="modal-inner" onclick="event.stopPropagation()">
+            <div class="p-8 overflow-y-auto max-h-[90vh]">
+                <h2 id="modal-title" class="text-3xl font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-200"></h2>
+                <div id="modal-content" class="text-lg text-gray-700 whitespace-pre-wrap leading-relaxed"></div>
+                <!-- Primary Button (Blue Accent) -->
+                <button onclick="hideModal()" class="mt-8 w-full py-3 bg-blue-500 text-white rounded-xl hover:bg-blue-600 transition font-semibold shadow-md shadow-blue-200">Жабу (Close)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Data Structure (Poem Content from Жинақ.docx) ---
+        const poems = {
+            'apataiym': {
+                title: 'Әжеге арнау',
+                description: 'Сүйікті әжеге арналған өлеңдер.',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-purple-600"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.05-4.322 2.766C11.666 4.795 10.004 3.75 8.062 3.75c-2.589 0-4.688 2.015-4.688 4.5 0 2.485 2.099 4.5 4.688 4.5 1.935 0 3.597-1.05 4.322-2.766C12.334 12.005 13.996 13.05 15.938 13.05c2.589 0 4.688-2.015 4.688-4.5Z" /></svg>',
+                gradient: 'bg-gradient-to-br from-purple-50 to-pink-50',
+                list: [
+                    { title: "Апатайыма", content: "Апатай, бір жыл өтті өзіңді көрмегелі,\nМейірімің мен құшағыңды сезбегелі.\nСарғайған сағынышқа малынып ап,\nОтырмын қаламыммен тербегелі.\nАқ әжем, жарқын бейнең әлі есімде,\nБағыт бердің еркелеген кезімде...\nЕстеліктер өзің жайлы есімде,\nЖанашыр жан өзің едің өмірде.\nЖүруші едің сәби мені арқалап,\nКөңілімді аулайын деп, уайымдап.\nЕркелетіп далаға алып шығып,\nЖүруші едік тек жақсыны қарайлап.\nТек жақсыны, әже,  маған үйреттің\nАқындарша келді мені сөйлеткің.\nҚанша еркелеп, мазаңды алып жатсам да,\nРенжімей,  кеңшілікке үйреттің.\nКетер емес асыл бейнең жүректен,\nЕске аламыз бір өзіңді құрметпен.\nАпатайым, дұғадамыз, әрдайым,\nБар немерең өзің баптап түлеткен!", category: 'apataiym' },
+                    { title: "Апам емес, ол елес", content: "Кенеттен баттым мен тәтті үйқыға,\nТелефон соқты дәл менің қасымда.\nТелефонды алсам апам дауысы.\n« - Алло апа..»\nДедім көзіме мен жас ала.\nКөзімді ашсам ешкім жоқ жанымда,\nҚайтадан баттым тәтті ұйқыма.\nҒайыптан бір дауыс мені оятты,\nҚарасам апам тұр дәл алдымда.\nБұның бәрі бір ғажайып түс екен,\nТүстің өзі бір үлкен іс екен.\nМен көрген апам емес бір елес,\nОл елес апам кейпінде жүр екен.", category: 'apataiym' },
+                    { title: "Немерең толды бүгін 18-ге", content: "Апашым, апатайым, апа-жаным,\nЕржеткенімді көруіңді қалағанмын.\nАмал нешік, өмірдің заңдылығы,\nДей салып, өзімді жұбатамын.\nҚонақтап, кіресің кейде түстеріме,\nСасқанымнан айталмаймын ештеңе де.\nСағыныштан бала кездер еске түсіп,\nЖыр қылып, түсіремін дәптеріме.\nЖыладым, еркеледім бала кезде,\nДалаға алып шықтың, көндіруге.\nЕркелікпен ержетіп Әлібиің,\nБүгін толды немерең 18-ге.", category: 'apataiym' }
+                ]
+            },
+            'akindar': {
+                title: 'Ұлы ақындарға арнау',
+                description: 'Абай, Мұқағали және Қадыр аталарға арналған өлеңдер.',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-green-600"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.862 4.487Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M18.75 11.25H16.875M9 7.5h.008v.008H9V7.5ZM12 7.5h.008v.008H12V7.5ZM15 7.5h.008v.008H15V7.5Z" /></svg>',
+                gradient: 'bg-gradient-to-br from-green-50 to-teal-50',
+                list: [
+                    { title: "Абай атама", content: "Шабыт келіп қаламымды жүгірттім,\nҰмыт болды көкейдегі күңгүрт мұң.\nҰлы ақынды оқығанда мен деген,\nБар қайғы-қасіретті ұмыттым.\nБас ақынды сүйіп өтем мендеген,\nЖырларымен жүрегімді емдегем.\nЖауһар жырын мен әрдайым жақұт пен,\nҒажайып бір сырлы әлемге тең көрем.\nҰлы Абайды оқығанда шаттанам,\nБіркеремет ғажап күйге тап болам.\nӘр жырынан қуат алып жаныма,\nҚазақ болып туғаныма мақтанам.\nАбай – ұлы, Абай - биік ғаламда,\nӘр айтқаны жатталып тұр санамда.\nАдалдық пен ақиқатты ту етіп,\nҮйретті ғой соның бәрін адамға.\nДанышпанның сөзін ұғар жүрекпен,\nЖас ақынмын жыр арнағн тілекпен.\nМәңгі бақи бізге ақын өнеге,\nҰлы елдің тынышығын күзеткен.", category: 'akindar' },
+                    { title: "Мұқағали атама", content: "Адамсыз, жаратылған сүйек, етен,\nЖырларын қазағына тарту еткен.\nҚарапайым қазақтың Мұзбалағы,\nӨлеңімен жүрекке жалын берген.\nСөздері асыл, ойлары ұшқыр, терең,\nДаналықты көрермін әркез сенен.\nЖырыңды оқып, өмірге шүкір айтып,\nБолашаққа ғажайып әркез сенем.\nМен өзіңнен үлгі алып келемін,\nЖырларыңда қуат барын сеземін.\nАрманыма қанат бітіп жалғанда,\nСөз өнердің бал бақшасын кеземін.\nӨн бойында толып тұр ізет деген,\nЖыр жаздың таза, аппақ тілекпенен.\nҚазақтың мақтан тұтар өр ақыны,\nӨзіңе жыр арнадым жүрекпенен.", category: 'akindar' },
+                    { title: "Қадыр атама", content: "Қазақтың мақтанышы - елін сүйген, \nҚазағына жыр жазды сазды үнмен. \nӨлеңіңді оқып, біз рухтанып, \nТарихымды таныдым даңқты күннен. \nӨзіңе еліктеп өссе жас ұрпақ, \nБолашақ өмірі нұрлы болмақ. \nРухтанған өлеңіңді оқып өсіп,\nҚазақ жерін әлемге мәшһүр қылмақ.\nСаған арнап жыр жаздым шабыттанып, \nЖырларыңнан төгілді нұрлар ағып. \nЖырларың қалды өшпес мұра болып, \nӘр қазақтың жүрегінен орын тауып.\nСөз маржанын қалдырдың мұра қылып, \nҰрпағың жүрер сендей қыран болып. \nҚанша уақыт өтсе де ұмытылмай, \nЖарқырап тұрар жырларың - шырақ болып.", category: 'akindar' }
+                ]
+            },
+            'mahabbat': {
+                title: 'Махаббат жыры',
+                description: 'Ғашықтық сезімдер мен махаббат лирикасы.',
+                icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6 text-red-500"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.05-4.322 2.766C11.666 4.795 10.004 3.75 8.062 3.75c-2.589 0-4.688 2.015-4.688 4.5 0 1.136.326 2.221.879 3.214m.879 1.125h.008v.008h-.008v-.008ZM12 11.25h.008v.008H12v-.008Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 21.75c-2.88 0-5.76-.72-8.4-2.16m16.8 0c-2.64 1.44-5.52 2.16-8.4 2.16m0-16.71V8.25H5.437m13.25 0H12v-3.75" /></svg>',
+                gradient: 'bg-gradient-to-br from-red-50 to-orange-50',
+                list: [
+                    { title: "Бір көргеннен...", content: "Бір көргеннен ғашық болдым бейнеңе,\nСол сәтте ақ баурадыңғой сезімге. Өмірімді басқа жаққа өзгертіп,\nСол сезімді ұйқастырдым өлеңге.\nБір көргеннен ғашық болу дегенге Сенбейтінмін, күлетінмін өзгеге. Сені көріп үнсіз қалдым кенеттен,\nАйтылмаған сөздер қалды жүректе\nСол бір бейнең тербетеді жүректі,\nСенен басқа көрмеймін мен ешкімді.\nСұлу жүзді бейнеңді мен көргенде,\nСасқалақтап, жоғалтамын өзімді.\nСезбейсіңғой сезімімді мендегі,\nЖүрегімнің бөлігісің негізгі.\nКөзің тисе көңілімде гүл өсет,\nҮнсіз ғана ұғасың ба сөзімді.\nСаған арнап жыр жазыдм үмітпен,\nЖазғы жаңбыр себелеген түнімен. Әр сөзімде жүрегімнің үні бар,\nСезіне алсаң – сезім жатыр түбінде.\nБәлкім бір күн сезімімді ұғарсың,\nКөзімдегі үнсіз мұңнан табарсың.\nСаған арнап жыр жазудан жалықпайм,\nӘр жырымда басты рөлді сомдайсың.\nКүрсіндім мен... Шындығында ұқпайсың,\nЖүрек үні саған жетпес удай шын.\nБәлкім саған лайық адам бар шығар,\nЕң соғында үнсіз ғана қош айттым...", category: 'mahabbat' }
+                ]
+            }
+        };
+
+        const contentDisplay = document.getElementById('content-display');
+        const navButtons = {
+            home: document.getElementById('nav-home'),
+            collections: document.getElementById('nav-collections'),
+            about: document.getElementById('nav-about')
+        };
+        const modal = document.getElementById('poem-modal');
+        const modalInner = document.getElementById('modal-inner');
+        const modalTitle = document.getElementById('modal-title');
+        const modalContent = document.getElementById('modal-content');
+
+        let currentView = 'home';
+
+        /**
+         * Renders the home screen with collection cards.
+         */
+        function renderHomeView() {
+            let html = `
+                <h2 class="text-4xl font-light text-gray-800 mb-2 tracking-tight">Қош келдіңіз! 👋</h2>
+                <!-- Өзгертілген мәтін осы жерде -->
+                <p class="text-gray-600 mb-10 text-xl font-light">Сейтқали Әліби өлеңдері тақырыптар бойынша топтастырылған. Қажетті жинақты таңдаңыз.</p>
+
+                <!-- Collection Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            `;
+
+            for (const key in poems) {
+                const collection = poems[key];
+                const count = collection.list.length;
+                html += `
+                    <!-- Collection Card (macOS style with gradient) -->
+                    <div onclick="showCollection('${key}')" class="mac-list-item p-6 h-64 rounded-[20px] cursor-pointer ${collection.gradient} flex flex-col justify-between border border-white">
+                        <div class="flex flex-col">
+                            <div class="mb-3">${collection.icon}</div>
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-2">${collection.title}</h3>
+                            <p class="text-sm font-medium text-gray-600 opacity-80">${count} Өлең</p>
+                        </div>
+                        <p class="text-gray-700 font-normal mt-2">${collection.description}</p>
+                    </div>
+                `;
+            }
+
+            html += `
+                </div>
+
+                <!-- Featured Poem Section -->
+                <div class="mt-12">
+                    <h3 class="text-2xl font-light text-gray-800 mb-6 border-b pb-2">Соңғы қосылған өлең</h3>
+                    <div class="mac-list-item p-6 rounded-[16px] border border-white">
+                        <h4 class="text-xl font-semibold text-gray-800 mb-3">${poems.mahabbat.list[0].title}</h4>
+                        <p class="text-gray-600 line-clamp-3 leading-relaxed">${poems.mahabbat.list[0].content.substring(0, 200)}...</p>
+                        <button onclick="showPoemDetail('${poems.mahabbat.list[0].title}', '${poems.mahabbat.list[0].content.replace(/'/g, "\\'")}')" class="mt-4 text-sm text-blue-600 font-medium hover:text-blue-700 mac-btn py-1 px-3 rounded-lg">Толығырақ оқу →</button>
+                    </div>
+                </div>
+            `;
+            contentDisplay.innerHTML = html;
+        }
+
+        /**
+         * Renders the list of poems for a specific collection.
+         * @param {string} collectionKey - The key of the collection.
+         */
+        function showCollection(collectionKey) {
+            currentView = 'collections'; // Keep 'collections' active in nav
+            updateNavActiveState();
+            const collection = poems[collectionKey];
+
+            let html = `
+                <button onclick="setView('home')" class="text-blue-600 hover:text-blue-700 flex items-center mb-6 mac-btn p-1 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 mr-1">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                    </svg>
+                    Басты бетке оралу
+                </button>
+                <div class="flex items-center space-x-3 mb-2">
+                    ${collection.icon.replace('w-6 h-6', 'w-8 h-8')}
+                    <h2 class="text-4xl font-light text-gray-800 tracking-tight">${collection.title}</h2>
+                </div>
+                <p class="text-gray-600 mb-8">${collection.description}</p>
+
+                <!-- Poem List -->
+                <div class="space-y-4">
+            `;
+
+            collection.list.forEach(poem => {
+                const truncatedContent = poem.content.substring(0, 100) + '...';
+                const safeContent = poem.content.replace(/'/g, "\\'").replace(/\n/g, '\\n');
+
+                html += `
+                    <!-- Poem Item (Clean, minimal list item) -->
+                    <div class="mac-list-item p-5 rounded-[16px] flex flex-col md:flex-row justify-between items-start md:items-center border border-white">
+                        <div class="mb-3 md:mb-0">
+                            <h4 class="text-xl font-medium text-gray-800">${poem.title}</h4>
+                            <p class="text-sm text-gray-500 mt-1 max-w-xl">${truncatedContent}</p>
+                        </div>
+                        <button onclick="showPoemDetail('${poem.title}', '${safeContent}')" class="flex-shrink-0 px-5 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition font-medium shadow-sm">
+                            Толық мәтін
+                        </button>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            contentDisplay.innerHTML = html;
+        }
+
+        /**
+         * Renders the 'About' view.
+         */
+        function renderAboutView() {
+            currentView = 'about';
+            updateNavActiveState();
+
+            let html = `
+                <h2 class="text-4xl font-light text-gray-800 mb-2 tracking-tight">Автор туралы ✍️</h2>
+                <p class="text-gray-600 mb-8">Бұл бөлімде жинақтағы өлеңдердің идеялық және шығармашылық бағыты сипатталған.</p>
+                
+                <div class="mac-list-item p-8 rounded-[20px] max-w-3xl border border-white">
+                    <p class="text-gray-700 text-lg leading-relaxed mb-6">
+                        Бұл поэзия жинағы автордың өмірлік тәжірибесі мен рухани ізденістерінің жемісі. Әр өлеңде автордың жеке толғаныстары, асыл тұлғаларға деген құрметі және таза махаббат сезімдері айқын көрініс тапқан. Жинақ - сағыныш, мақтаныш және үміт сынды үш негізгі тақырыпты қамтиды.
+                    </p>
+                    <ul class="mt-6 space-y-4 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-semibold text-xl mr-3">•</span>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Әжеге арнау</h4>
+                                <p class="text-sm text-gray-600">Шынайы мейірім мен тәрбиенің қайнар көзі болған әженің жарқын бейнесін еске алады, өткенге сағыныш білдіреді.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-semibold text-xl mr-3">•</span>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Ұлы ақындарға арнау</h4>
+                                <p class="text-sm text-gray-600">Абай, Мұқағали, Қадыр - қазақ поэзиясының ұлы діңгектері. Олардың өміршең мұраларына деген құрмет пен одан алған шабытты көрсетеді.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-blue-500 font-semibold text-xl mr-3">•</span>
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Махаббат жыры</h4>
+                                <p class="text-sm text-gray-600">Бір көргеннен туған ғашықтық сезімдері, жүректегі үнсіз мұң мен үміт аралас лирикалық толғаныстар.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            `;
+            contentDisplay.innerHTML = html;
+        }
+
+        /**
+         * General function to change the main view.
+         * @param {string} viewName - The name of the view to render ('home', 'about'). 'collections' renders home and is handled inside showCollection.
+         */
+        function setView(viewName) {
+            currentView = viewName;
+            updateNavActiveState();
+            if (viewName === 'home' || viewName === 'collections') {
+                renderHomeView();
+            } else if (viewName === 'about') {
+                renderAboutView();
+            }
+        }
+
+        /**
+         * Updates the visual active state of the navigation buttons.
+         */
+        function updateNavActiveState() {
+            // Remove active state from all buttons
+            for (const key in navButtons) {
+                const btn = navButtons[key];
+                if (btn) {
+                    btn.classList.remove('mac-nav-active');
+                    btn.classList.add('text-gray-700', 'hover:text-gray-900');
+                }
+            }
+
+            // Apply active state
+            const keyToActivate = (currentView === 'collections' ? 'home' : currentView); // 'collections' view uses the 'home' button style for simplicity, but 'collections' list is shown from home.
+            const activeBtn = navButtons[keyToActivate];
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-700', 'hover:text-gray-900');
+                activeBtn.classList.add('mac-nav-active');
+            }
+        }
+
+        /**
+         * Displays the full poem content in a modal with animation.
+         * @param {string} title - The title of the poem.
+         * @param {string} content - The full content of the poem.
+         */
+        function showPoemDetail(title, content) {
+            modalTitle.textContent = title;
+            // Replace escaped newlines with actual newlines for pre-wrap
+            modalContent.textContent = content.replace(/\\n/g, '\n'); 
+            modal.classList.remove('hidden');
+
+            // Animation start
+            setTimeout(() => {
+                modalInner.classList.remove('scale-95', 'opacity-0');
+                modalInner.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        /**
+         * Hides the modal with animation.
+         */
+        function hideModal() {
+            // Animation end
+            modalInner.classList.remove('scale-100', 'opacity-100');
+            modalInner.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300); // Match transition duration
+        }
+
+        // Initial render on load
+        window.onload = () => {
+            setView('home');
+        };
+    </script>
+</body>
+</html>
